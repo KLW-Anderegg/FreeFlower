@@ -23,15 +23,9 @@
 
 \logo{\includegraphics[width=2cm]{Logos/FreeFlower.pdf}}
 
-\titlegraphic{\vspace{-.7cm}\includegraphics[width=\textwidth]{"Grundlagen_Info/06_Datenbanken/Figures/title-emojis"}}
+\titlegraphic{\vspace{-.7cm}\includegraphics[width=.85\textwidth]{"Grundlagen_Info/06_Datenbanken/Figures/title-emojis"}}
 
 \frame{\titlepage}
-
-\begin{frame}{Happy Birthday? \emoji{birthday-cake}}
-    \begin{center}
-        \href{https://www.youtube.com/watch?v=xvbnhCDfREk}{Video}
-    \end{center}
-\end{frame}
 
 \begin{frame}{Weshalb ist Informatik wichtig für mich?}
     \begin{figure}[H]
@@ -43,7 +37,7 @@
         \hfill
         \begin{subfigure}{0.32\textwidth}
             \includegraphics[width=\linewidth]{Grundlagen_Info/05_Datenintegritaet/Figures/intro-hobbies.jpg}
-            \caption*{Hobbies}
+            \caption*{Hobbys}
         \end{subfigure}
         \hfill
         \begin{subfigure}{0.32\textwidth}
@@ -55,7 +49,7 @@
 
 \begin{frame}{Verkehrsschilder}
     \begin{center}
-        \includegraphics[width=\textwidth]{Grundlagen_Info/05_Datenintegritaet/Figures/traffic-signs.png}
+        \resizebox{.95\textwidth}{!}{\input{Grundlagen_Info/05_Datenintegritaet/Figures/tikz_traffic_signs}}
     \end{center}
 \end{frame}
 
@@ -64,13 +58,8 @@
         \item Laute $\rightarrow$ A, B, C, \ldots{} (26 Zeichen)
         \item A $\rightarrow$ 1000001, B $\rightarrow$ 1000010, C $\rightarrow$ 1000011
               \begin{itemize}
-                  \item ASCII
+                  \item \gls{ASCII}
                   \item Vorteil: Benötigt ein Alphabet aus nur zwei Zeichen
-              \end{itemize}
-        \item A $\rightarrow$ 01, B $\rightarrow$ 101, C $\rightarrow$ 011 \ldots
-              \begin{itemize}
-                  \item Huffman \& Co
-                  \item Vorteil: braucht je nach Text weniger Ressourcen (Speicher)
               \end{itemize}
         \item A $\rightarrow$ 1000001\red{0}, B $\rightarrow$ 1000010\red{0}, C $\rightarrow$ 1000011\red{1}
               \begin{itemize}
@@ -97,11 +86,11 @@
                 \node[draw, rounded corners, fill=red!10, minimum width=3.5cm, minimum height=1cm] (eve) at (6,-1.5) {\emoji{smiling-face-with-horns} Eve};
 
                 % Correct IBAN
-                \node[anchor=west] at (alice.east) [xshift=0.2cm, yshift=0.4cm] {\scriptsize \texttt{CH93 0076 2011 6248 5295 7}};
+                \node[anchor=west] at (alice.east) [xshift=0.2cm, yshift=0.4cm] {\scriptsize \texttt{CH93 0076 2011 6238 5295 7}};
                 \draw[->, thick] (alice) -- (bob) node[midway, above, sloped] {\footnotesize \textcolor{gray}{korrekt}};
 
                 % Mistyped IBAN
-                \node[anchor=west] at (alice.east) [xshift=0.2cm, yshift=-0.4cm] {\scriptsize \texttt{CH93 0076 2011 62\red{3}8 5295 7}};
+                \node[anchor=west] at (alice.east) [xshift=0.2cm, yshift=-0.4cm] {\scriptsize \texttt{CH93 0076 2011 62\red{4}8 5295 7}};
                 \draw[->, thick, red] (alice) -- (eve) node[midway, below, sloped] {\footnotesize \textcolor{red}{vertippt}};
             \end{tikzpicture}
         \end{center}
@@ -110,9 +99,9 @@
 
 \begin{frame}{...kann in Realität nicht passieren}
     \begin{itemize}[<+->]
-        \item IBAN enthalten Prüfziffern: \texttt{CH93 0076 2011 6238 5295 7}
+        \item \acrfull{IBAN} enthält Prüfziffern: \texttt{CH93 0076 2011 6238 5295 7}
         \item Berechnen sich aus den restlichen Ziffern mittels festgelegter Formel
-        \item Ändern einer Ziffer $\rightarrow$ IBAN ungültig, da Prüfziffer nicht mehr stimmt
+        \item Ändern einer Ziffer $\rightarrow$ \acrshort{IBAN} ungültig, da Prüfziffer nicht mehr stimmt
         \item Fehler wird \enquote{erkannt}
     \end{itemize}
 \end{frame}
@@ -151,14 +140,16 @@
         \begin{column}{0.6\textwidth}
             \vspace{0.5cm}
             \begin{center}
-                \includegraphics[width=\textwidth]{Grundlagen_Info/05_Datenintegritaet/Figures/EAN.png}
+                \includegraphics[width=.85\textwidth]{Grundlagen_Info/05_Datenintegritaet/Figures/EAN.png}
+
+                {\tiny Quelle: GS1, \href{https://de.wikipedia.org/wiki/Datei:Symbologieaufbau_EAN_nach_ISO-IEC_15420.png}{Wikipedia}, CC BY-SA 4.0}
             \end{center}
         \end{column}
     \end{columns}
 \end{frame}
 
-\begin{frame}{Prüfziffer im EAN}
-    EAN besteht aus 12 Ziffern + \red{eine Prüfziffer}
+\begin{frame}{Prüfziffer im \glsentryshort{EAN}}
+    \acrshort{EAN} besteht aus 12 Ziffern + \red{eine Prüfziffer}
     \begin{equation}\label{eq:ean}
         x_1x_2x_3x_4x_5x_6x_7x_8x_9x_{10}x_{11}x_{12}\textcolor{red}{x_{13}}
     \end{equation}
@@ -171,8 +162,9 @@
     }
 \end{frame}
 
-\begin{frame}{Auftrag}{Skript \enquote{Error Checking} auf Moodle}
+\begin{frame}{Auftrag}{Skript \enquote{Datenintegrität} auf Moodle}
     \begin{itemize}
-        \item \aufgabebox{1.1 - 1.6}
+        \item \aufgabebox{1.1--1.4, 1.7, 1.8}
+        \item \challengebox{1.5, 1.6}
     \end{itemize}
 \end{frame}

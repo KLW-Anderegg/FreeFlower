@@ -30,11 +30,13 @@ These rules are strictly enforced and based on the official [FreeFlower Collabor
 - **No Commercial or Unlicensed Content**: Never include copyrighted text, images, or assets without explicit permission and proper license compatibility.
 - **Educational Content License**: Licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 - **Code & Tooling License**: Source code, scripts, LaTeX classes/packages, and build scripts are licensed under [GPL-3.0-or-later](https://www.gnu.org/licenses/gpl-3.0.html).
+- **Third-Party Images**: Keep their own license, named with author and source in the caption (slides: a `\tiny` note next to the image). They are not covered by the CC BY-NC-SA license of the materials. Images without a verifiable compatible license must not be used.
 
 ### 2.4 Graphics & Visuals Policy
 - **Avoid Screenshots / Raster Images**: Do **not** use raster graphics (PNG, JPG, GIF) for diagrams, formulas, or UI mockups.
 - **Prioritize Native LaTeX / TikZ**: Generate diagrams, flowcharts, and technical drawings natively in LaTeX using TikZ (see `Preambles/pre_3_tikz.tex`).
 - **Use Vector Formats**: When a graphic cannot be rendered natively in TikZ, use vector formats strictly (`.pdf` or `.svg`).
+- **Scope of the TikZ/vector rule**: It applies to algorithms, formal content, diagrams, formulas and technical drawings. **Illustrative material** (e.g. realistic mockups of SMS/e-mails/apps, story illustrations, photos for exercises) may be raster images (PNG/JPG) when TikZ would be disproportionately laborious. Such images must be self-made or properly licensed, use fictional names/brands, and live in the topic's `Figures/` (or `Material/`) folder.
 
 ### 2.5 Compilation Policy & Quality Standard
 - **No Automatic Compilation**: AI agents do **not** need to compile edited `.tex` files unless the user explicitly requests it.
@@ -45,6 +47,14 @@ These rules are strictly enforced and based on the official [FreeFlower Collabor
 ### 2.6 Synchronizing Exercises: Slides vs. Handouts/Scripts
 - **Manual Exercise Sync**: Exercise and task numberings in Beamer slides are **not** updated automatically when corresponding parts in scripts or exercise handouts are changed.
 - **Agent Rule**: Whenever you modify or add exercises in script/book sections, check and manually update the corresponding slide numbers and Beamer presentations in the repository.
+- **Exercises right after their slides**: In a Beamer deck, place an `Auftrag` frame (`\aufgabebox{…}`, `\challengebox{…}`) directly after the slides that cover the content of those exercises, not one collected frame at the end of the deck. Students then work after each short input block instead of sitting through a long frontal part. A deck therefore usually has several `Auftrag` frames; the last one lists only the exercises for the final slides. If exercises need content the deck does not show yet (e.g. XOR before RAID 5), add a short slide for it rather than moving the exercises to the end. Reference example: `Grundlagen_Info/05_Datenintegritaet/Slides/05_Hamming.tex`.
+- **Every exercise on the slides, in order**: Every exercise and challenge of the script must appear in exactly one `Auftrag` frame of the topic's decks, and the numbers should appear in ascending order across the decks (no `1.20--1.22` frame before `1.19`, where `1.19` is easily overlooked). Deviate only where the slide order deliberately differs from the script (e.g. `06_RAID.tex` shows RAID 0/1 before XOR, so 1.28/1.29 come before 1.26/1.27). After any change to exercises or `Auftrag` frames, compile the script, list all its exercise numbers and compare them with all `\aufgabebox`/`\challengebox` numbers of the decks; fix gaps and order before finishing.
+- **Video links only in the script's example**: When a script example explains a procedure and a video deepens it, mention the video once at the end of that example. Exercises and slides refer to the example (`\cref{…}` in the script, «Beispiel 1.5» on slides), not to the video.
+
+### 2.6a Slides: Step-by-Step Reveal, Shared Figures, People
+- **Reveal step by step**: Slides never show everything at once. Lists use `[<+->]`, worked examples and derivations reveal line by line (`\uncover<n->`, `\pause`), tables row by row, and diagrams (trees, flowcharts, number lines) element by element. Reference: `Grundlagen_Info/04_Kompression/Slides/` (Roman numerals in `Kompression_L01_Intro.tex`, trees in `Kompression_L02_ShannonFano.tex`).
+- **Shared figure files**: A diagram shown in both script and slides lives in its own file in the topic's `Figures/` folder (`tikz_<name>.tex`) and is `\input` by both. Mark the reveal order with the TikZ key `schritt=<n>` (defined in `Preambles/pre_3_tikz.tex`): on slides it means `visible on=<n->`, in the script everything is shown. For step-by-step subfigures in the script, set `\renewcommand{\abbildungsschritt}{k}` before the `\input` (example: `fig:sf-schritte` in `Grundlagen_Info/04_Kompression/Kapitel 1.tex`); add `\abbildungkompakttrue` when a single figure of an early step should not reserve space for the hidden parts. Helper macros in such files use `\providecommand`, so the file can be included several times.
+- **People on slides**: Whenever a slide names the person behind a method (e.g. Shannon, Fano, Huffman, Lempel and Ziv), add a background slide with `\personenbox{Name (Lebensdaten)}{Foto}{Inhalt}{Bildquelle}` (`Preambles/pre_5_misc.tex`, style as the Markov box in `Grundlagen_Info/10_KI_und_Algorithmen/Slides/markov_chains.tex`): photo left, a few stepwise items on the problem the person wanted to solve and why the method came about. Photos only with a verified free license (Wikimedia Commons, source and license in the fourth argument), stored in the topic's `Figures/personen/`. Without a free photo, leave the second argument empty. Check dates and facts against a reliable source.
 
 ### 2.7 Cleanup of Temporary Rendered Artifacts
 - **Always Clean Up Rendered Images**: When using tools like `pdftoppm` to generate temporary `.png` files for visual inspection and verification, always delete all agent-generated `.png` files from the repository directory before finishing the task.
@@ -158,6 +168,16 @@ The exact CLI tool options (matching the project's VS Code LaTeX Workshop config
 #### Batch Script (`compile_tex.sh`)
 - **Never use `compile_tex.sh` to compile documents**: AI agents must **never** run `compile_tex.sh` to build or verify documents. Only compile manually using direct `lualatex` / `biber` / `makeglossaries` commands when needed, unless the explicit task is specifically to debug or test `compile_tex.sh` itself.
 
+### 3.3 Creating a New Script (`book`)
+- **Skeleton**: A topic's sub-main file (e.g. `Skript.tex`) is `\input` by `main.tex` *after* the preamble and contains its own `\begin{document} … \end{document}`. Commands/environments specific to the script may be defined at its top, before `\begin{document}`. Minimal pattern (see `Grundlagen_Info/16_ComputerUndKodierungen/Skript/Skript.tex` or `Medienkompetenzwoche/UG_Datenschutz/Skript.tex`): `\settoggle{includelogo}{true}`, define `\thesubject`, `\thetopic`, `\thelogo`, `\logosize`, set `\lhead`/`\rhead`, `\settoggle{emoji}{false}`, `\def\arrayB{…}`, `\maketitlepage{<title>}{<subtitle>}` (empty subtitle prints «Skript»), `\tableofcontents`, then one `\input` per chapter file (`\chapter{…}` each), `\appendix`, and `\printglossaries` if acronyms are used. Register the new file in `main.tex` (commented line in the matching toggle section).
+- **Environments** (`Preambles/pre_4_custom_envs.tex`): `myexercise[Title]`, `mychallenge[Title]` (share one counter, numbered per chapter), `myanswer` (inside an exercise/challenge; solution box), `myremark`, `mysummary[Title]`, `myprocedure[Title]`, `myattention`, `myexample`, `myexcursion`, `mydefinition`, `mycaution[Title]`, `mybox`; list `aenum` for (a), (b), …; macro `\tib{…}` (bold italic key term). Custom boxes can reuse `tcolorboxTemplate[title=…, colback=…, colframe=…, colbacktitle=…]`.
+- **Student version without solutions**: compile with the class option `exerciseonly` (second `book` line in `main.tex`); it hides all `myanswer` boxes. Restore the default class line afterwards.
+- **Glossary pitfalls**: the first `\gls{X}` prints «long (short)». Do not write the long form yourself before `\gls{X}`, and use `\acrshort{X}` in compounds (e.g. `\acrshort{GPS}-Koordinaten`) or right after spelling the term out. In the `exerciseonly` version, solutions are skipped, so the «first use» can move.
+- **Tables**: give `p{…}` columns a total width clearly below `\textwidth` (column padding adds up); inside tcolorboxes less. `\small` before `tabular` helps for wide grids. Check the log for `Overfull \hbox` and fix anything above a few pt.
+- **Long URLs and compounds** cause overfull lines: put long `\url{…}` on their own line or add discretionary hyphens (`Daten\-schutz\-…`); a word with an explicit hyphen (`Sicherheits-`) cannot be hyphenated elsewhere.
+- **Language**: Swiss Standard German (no «ß»; search the new files for `ß` before compiling), formal «Sie» for students, quotes via `\enquote{…}`.
+- **Local build notes**: `biber` may fail locally on macOS (`lipo` extraction error); this is harmless for documents without citations (`citations` toggle false). When copying compiled PDFs elsewhere, take `build/main.pdf` after the final LuaLaTeX pass.
+
 ---
 
 ## 4. Operational Checklist for AI Agents
@@ -166,7 +186,7 @@ Before submitting changes or marking a task complete:
 
 1. [ ] **Verify Compilation in `build/` (Only if explicitly requested)**: If the user requested compilation, ensure the edited `.tex` file compiles clean using LuaLaTeX into the `build/` subfolder (`--output-directory=build`) without syntax errors or broken package dependencies.
 2. [ ] **Check Vector/TikZ Graphics**: Ensure new figures use TikZ or `.pdf`/`.svg` vector formats.
-3. [ ] **Check Slide Sync**: If tasks or numbering in scripts were updated, verify and update the corresponding slide deck (`beamer`).
+3. [ ] **Check Slide Sync**: If tasks or numbering in scripts were updated, verify and update the corresponding slide deck (`beamer`). Every script exercise/challenge must appear in an `Auftrag` frame, numbers in ascending order unless the deck deliberately follows another order (see 2.6).
 4. [ ] **Respect Licensing**: Verify no unlicensed third-party materials or code were introduced.
 5. [ ] **Preserve Formatting & Comments**: Keep inline comments clean and informative.
 6. [ ] **Keep WIP Chapters Commented Out**: Ensure chapters marked as 'under construction' (e.g. `Kapitel_06.tex` in `Skript.tex`) remain commented out.
@@ -174,3 +194,4 @@ Before submitting changes or marking a task complete:
 8. [ ] **Clean Up Aux Files & Ensure Clean Root**: Ensure compilation was run with output directed to `build/` so no auxiliary files (`aux`, `log`, `out`, `toc`, etc.) leak into the repository root directory. If temporary files in `build/` need clearing, remove them (`rm -rf build/*`).
 9. [ ] **Use Glossaries (`\gls{...}`) for Acronyms**: Ensure all acronyms are defined in `Preambles/pre_6_glossaries.tex` and referenced via `\gls{...}` / `\glspl{...}`.
 10. [ ] **Keep `main.tex` Unchanged in Commits**: Ensure session-specific `\input{...}` activations and `\documentToggle` switches in `main.tex` are NOT committed (revert via `git checkout main.tex`), unless a new document was added or paths were restructured.
+11. [ ] **Recalculate Worked Examples**: Recalculate worked examples and solutions, and check that «correct» and «wrong» examples are not swapped.

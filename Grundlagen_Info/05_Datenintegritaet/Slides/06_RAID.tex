@@ -1,0 +1,243 @@
+\input{Grundlagen_Info/05_Datenintegritaet/Skript/Macros}
+
+% command to make sure colorboxes don't create whitespace between code lines
+\fboxsep=.6pt
+
+% default settings for listings
+\lstset{style=python}
+
+\title[Datenintegrität]{Datenintegrität}
+
+\subtitle{RAID}
+
+\author[Blum, Cyril] % (optional)
+{Cyril Blum}
+
+\institute[KLW] % (optional)
+{
+    Fachschaft Informatik\\
+    Kantonsschule im Lee
+}
+
+\date[\today] % (optional)
+
+\logo{\includegraphics[width=2cm]{Logos/FreeFlower.pdf}}
+
+\titlegraphic{\vspace{-.7cm}\includegraphics[width=.85\textwidth]{"Grundlagen_Info/06_Datenbanken/Figures/title-emojis"}}
+
+\frame{\titlepage}
+
+\begin{frame}{Problem: Bitrot}
+    \begin{center}
+        % bitrot.jpg entsteht mit Figures/make_bitrot.py aus bitrot_original.jpg
+        \begin{minipage}{.42\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{Grundlagen_Info/05_Datenintegritaet/Figures/bitrot_original.jpg}\\
+            Original
+        \end{minipage}
+        \hspace{.05\textwidth}
+        \begin{minipage}{.42\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{Grundlagen_Info/05_Datenintegritaet/Figures/bitrot.jpg}\\
+            Nur 3 Bits gekippt
+        \end{minipage}
+
+        \vspace{2mm}
+        \parbox{.8\textwidth}{\centering {\tiny Foto: NASA/Apollo 17 (\href{https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg}{Wikimedia Commons}), gemeinfrei. Zum Weiterschauen: Tony \& Chelsea Northrup, \enquote{NAS Storage for Photos \& Video: PROTECT YOUR DATA!}, \url{https://www.youtube.com/watch?v=xvbnhCDfREk}}}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Mögliche Lösung: \glsentryshort{NAS} mit \glsentryshort{RAID}}
+    \begin{center}
+        \includegraphics[height=.45\textheight]{Grundlagen_Info/05_Datenintegritaet/Figures/NAS.png}
+    \end{center}
+    \begin{itemize}
+        \item \gls{NAS}: Netzwerkgebundener Speicher
+        \item \gls{RAID}: Redundante Anordnung unabhängiger Festplatten
+        \item \textbf{Achtung:} \acrshort{RAID} ist kein Backup! Gelöschte, überschriebene, verschlüsselte (Ransomware) oder beschädigte Dateien landen sofort auf allen Platten $\rightarrow$ separates Backup (offline / extern)
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{\glsentryshort{RAID} 0}
+    \begin{center}
+        \input{Grundlagen_Info/05_Datenintegritaet/Figures/tikz_raid.tex}
+        \resizebox{!}{.36\textheight}{\raidschema{2}{4}{{d/A_1, d/A_2}, {d/B_1, d/B_2}, {d/C_1, d/C_2}, {d/D_1, d/D_2}}}
+    \end{center}
+    \begin{itemize}
+        \item \textbf{Prinzip:} Striping (Daten werden in Blöcke aufgeteilt und auf die Festplatten verteilt)
+        \item \textbf{Vorteil:} Hohe Geschwindigkeit
+        \item \textbf{Nachteil:} Hohe Wahrscheinlichkeit für Datenverlust (kein Schutz)
+        \item \textbf{Anwendung:} Temporäre / grosse Daten, z.B. Spiele
+        \item \textbf{Kapazität:} $n$ Festplatten $\rightarrow$ $n$-fache Kapazität
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{\glsentryshort{RAID} 1}
+    \begin{center}
+        \input{Grundlagen_Info/05_Datenintegritaet/Figures/tikz_raid.tex}
+        \resizebox{!}{.36\textheight}{\raidschema{2}{4}{{d/A_1, d/A_1}, {d/B_1, d/B_1}, {d/C_1, d/C_1}, {d/D_1, d/D_1}}}
+    \end{center}
+    \begin{itemize}
+        \item \textbf{Prinzip:} Mirroring (je zwei Festplatten bilden ein identisches Spiegelpaar)
+        \item \textbf{Vorteil:} Hohe Ausfallsicherheit (pro Spiegelpaar kann eine Festplatte ausfallen)
+        \item \textbf{Nachteil:} Nur halbe nutzbare Kapazität
+        \item \textbf{Anwendung:} Wichtige Daten, z.B. Server
+        \item \textbf{Kapazität:} $n$ Festplatten $\rightarrow$ $n/2$-fache Kapazität
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Auftrag}{Skript \enquote{Datenintegrität}}
+    \begin{itemize}
+        \item \aufgabebox{1.26, 1.27 (\acrshort{RAID} 0 und 1)}
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Parität mit \glsentryshort{XOR}}
+    \begin{columns}
+        \begin{column}{.35\textwidth}
+            \begin{center}
+                \begin{tabular}{ccc}
+                    A & B & A $\oplus$ B \\\midrule
+                    0 & 0 & 0            \\
+                    0 & 1 & 1            \\
+                    1 & 0 & 1            \\
+                    1 & 1 & 0            \\
+                \end{tabular}
+            \end{center}
+            \uncover<3->{
+                \[
+                    \begin{array}{r@{\;}l@{\quad}l}
+                               & \mathtt{1011} & D_1                \\
+                        \oplus & \mathtt{1100} & D_2                \\ \cline{1-2}
+                               & \mathtt{0111} & D_1 \oplus D_2     \\
+                        \oplus & \mathtt{0110} & D_3                \\ \cline{1-2}
+                               & \mathtt{0001} & P \text{ (Parität)}
+                    \end{array}
+                \]
+            }
+        \end{column}
+        \begin{column}{.6\textwidth}
+            \begin{itemize}[<+->]
+                \item \acrshort{XOR} (\enquote{exklusives Oder}): 1, wenn genau ein Bit 1 ist (Addition modulo 2)
+                \item Bitfolgen werden Stelle für Stelle verknüpft
+                \item Mehrere Blöcke: untereinander schreiben, mit dem Zwischenresultat weiterrechnen
+                \item Fehlt ein Block, ergibt das \acrshort{XOR} der übrigen Blöcke mit \(P\) den fehlenden Block
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+
+\begin{frame}{Auftrag}{Skript \enquote{Datenintegrität}}
+    \begin{itemize}
+        \item \aufgabebox{1.24, 1.25 (\acrshort{XOR})}
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{\glsentryshort{RAID} 5}
+    \begin{center}
+        \input{Grundlagen_Info/05_Datenintegritaet/Figures/tikz_raid.tex}
+        \resizebox{!}{.36\textheight}{\raidschema{4}{4}{{d/A_1, d/A_2, d/A_3, p/A_p}, {d/B_1, d/B_2, p/B_p, d/B_3}, {d/C_1, p/C_p, d/C_2, d/C_3}, {p/D_p, d/D_1, d/D_2, d/D_3}}}
+    \end{center}
+    \begin{itemize}
+        \item \textbf{Prinzip:} Striping mit verteilter Parität (ein Paritätsblock pro Streifen, von Streifen zu Streifen auf einer anderen Festplatte)
+        \item \textbf{Vorteil:} Gute Geschwindigkeit, Schutz bei Ausfall einer Festplatte
+        \item \textbf{Nachteil:} Wiederherstellung bei Ausfall dauert lange
+        \item \textbf{Anwendung:} Dateiserver, \gls{NAS}
+        \item \textbf{Kapazität:} $n$ Festplatten $\rightarrow$ $(n-1)$-fache Kapazität
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{\glsentryshort{RAID} 6}
+    \begin{center}
+        \input{Grundlagen_Info/05_Datenintegritaet/Figures/tikz_raid.tex}
+        \resizebox{!}{.4\textheight}{\raidschema{5}{5}{{d/A_1, d/A_2, d/A_3, p/A_p, q/A_q}, {d/B_1, d/B_2, p/B_p, q/B_q, d/B_3}, {d/C_1, p/C_p, q/C_q, d/C_2, d/C_3}, {p/D_p, q/D_q, d/D_1, d/D_2, d/D_3}, {q/E_q, d/E_1, d/E_2, d/E_3, p/E_p}}}
+    \end{center}
+    \begin{itemize}
+        \item \textbf{Prinzip:} Striping mit doppelter Parität (zwei Paritätsblöcke pro Streifen)
+        \item \textbf{Vorteil:} Schutz bei Ausfall von zwei Festplatten
+        \item \textbf{Nachteil:} Noch geringere nutzbare Kapazität, langsamere Schreibgeschwindigkeit
+        \item \textbf{Anwendung:} Grosse Speicherlösungen mit hoher Sicherheit
+        \item \textbf{Kapazität:} $n$ Festplatten $\rightarrow$ $(n-2)$-fache Kapazität
+    \end{itemize}
+\end{frame}
+
+% Übersicht: alle RAID-Arten aus dem Skript mit je drei Streifen nebeneinander
+% \raidbox{Breite}{Titel}{Schema}{Text}, ausserhalb des Frames definiert (# im Frame-Körper)
+\providecommand{\raidbox}[4]{%
+    \begin{minipage}[t]{#1}
+        \centering
+        \textbf{#2}\\[1mm]
+        \resizebox{!}{.2\textheight}{#3}\\[1mm]
+        \footnotesize #4
+    \end{minipage}}
+\begin{frame}{\glsentryshort{RAID}-Arten im Vergleich}
+    \input{Grundlagen_Info/05_Datenintegritaet/Figures/tikz_raid.tex}
+    \centering
+    \raidbox{.22\textwidth}{\acrshort{RAID} 0}{\raidschema{2}{3}{{d/A_1, d/A_2}, {d/B_1, d/B_2}, {d/C_1, d/C_2}}}{Kapazität $n$\\kein Schutz}\hfill
+    \raidbox{.22\textwidth}{\acrshort{RAID} 1}{\raidschema{2}{3}{{d/A_1, d/A_1}, {d/B_1, d/B_1}, {d/C_1, d/C_1}}}{Kapazität $n/2$\\Spiegelung}\hfill
+    \raidbox{.4\textwidth}{\acrshort{RAID} 4}{\raidschema{4}{3}{{d/A_1, d/A_2, d/A_3, p/A_p}, {d/B_1, d/B_2, d/B_3, p/B_p}, {d/C_1, d/C_2, d/C_3, p/C_p}}}{Kapazität $n-1$\\1 Platte darf ausfallen}
+
+    \vspace{4mm}
+    \raidbox{.4\textwidth}{\acrshort{RAID} 5}{\raidschema{4}{3}{{d/A_1, d/A_2, d/A_3, p/A_p}, {d/B_1, d/B_2, p/B_p, d/B_3}, {d/C_1, p/C_p, d/C_2, d/C_3}}}{Kapazität $n-1$\\1 Platte darf ausfallen}\hfill
+    \raidbox{.45\textwidth}{\acrshort{RAID} 6}{\raidschema{5}{3}{{d/A_1, d/A_2, d/A_3, p/A_p, q/A_q}, {d/B_1, d/B_2, p/B_p, q/B_q, d/B_3}, {d/C_1, p/C_p, q/C_q, d/C_2, d/C_3}}}{Kapazität $n-2$\\2 Platten dürfen ausfallen}
+\end{frame}
+
+\begin{frame}{Auftrag}{Skript \enquote{Datenintegrität}}
+    \begin{itemize}
+        \item \aufgabebox{1.28--1.31 (\acrshort{RAID} 5 und 6)}
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{\glsentryshort{RAID} ist kein Backup}
+    \begin{columns}[T,onlytextwidth]
+        \column{.48\textwidth}
+        \textbf{\acrshort{RAID} schützt vor \dots}
+        \begin{itemize}
+            \item Ausfall einer Festplatte (\acrshort{RAID} 6: zwei)
+            \item Stillstand: das System läuft weiter
+        \end{itemize}
+        \column{.48\textwidth}
+        \textbf{\acrshort{RAID} schützt \textit{nicht} vor \dots}
+        \begin{itemize}[<+->]
+            \item versehentlichem Löschen / Überschreiben
+            \item Ransomware
+            \item Diebstahl, Brand, Wasserschaden
+            \item \textit{bit rot}, das unbemerkt bleibt
+        \end{itemize}
+    \end{columns}
+    \vspace{4mm}
+    \begin{center}
+        \only<5>{Jede Änderung landet sofort auf \textit{allen} Festplatten $\rightarrow$ es braucht eine \textbf{separate} Kopie: ein \textbf{Backup}.}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Die 3-2-1-Regel}
+    \begin{center}
+        \resizebox{.95\textwidth}{!}{\input{Grundlagen_Info/05_Datenintegritaet/Figures/tikz_backup_321.tex}}
+    \end{center}
+    \begin{itemize}
+        \item Backups automatisch und regelmässig erstellen, ältere Versionen aufbewahren
+        \item Wiederherstellung testen -- erst dann weiss man, dass das Backup funktioniert
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Erweiterung: die 3-2-1-1-0-Regel}
+    \begin{center}
+        \resizebox{.95\textwidth}{!}{\input{Grundlagen_Info/05_Datenintegritaet/Figures/tikz_backup_32110.tex}}
+    \end{center}
+    \begin{itemize}
+        \item \textbf{1} Kopie offline (nur beim Backup angeschlossen) oder unveränderlich: Ransomware kann sie nicht verschlüsseln
+        \item \textbf{0} Fehler beim regelmässigen Test der Wiederherstellung
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Auftrag}{Skript \enquote{Datenintegrität}}
+    \begin{itemize}
+        \item \aufgabebox{1.32, 1.33 (Backup)}
+    \end{itemize}
+\end{frame}

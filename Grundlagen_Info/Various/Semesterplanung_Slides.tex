@@ -166,7 +166,7 @@ dauer = [0, 60, 122, 185, 241, 363, 543, 603, 666, 729, 786, 845]
 
 \begin{frame}{Themenübersicht}{Datenintegrität}
     \begin{center}
-        \includegraphics[width=\textwidth]{Grundlagen_Info/05_Datenintegritaet/Figures/bitrot.png}
+        \includegraphics[height=.68\textheight]{Grundlagen_Info/05_Datenintegritaet/Figures/bitrot.jpg}
     \end{center}
     \begin{center}
         Haben Sie schon mal einen Datenfehler bemerkt?
@@ -182,7 +182,7 @@ dauer = [0, 60, 122, 185, 241, 363, 543, 603, 666, 729, 786, 845]
 \begin{frame}{Themenübersicht}{Netzwerke}
     \begin{figure}[H]
         \centering
-        \includegraphics[width=0.7\linewidth]{Grundlagen_Info/07_Netzwerke/Figures/arpanet.png}
+        \resizebox{!}{.7\textheight}{\input{Grundlagen_Info/07_Netzwerke/Figures/tikz_arpanet}}
     \end{figure}
 \end{frame}
 
@@ -303,7 +303,8 @@ dauer = [0, 60, 122, 185, 241, 363, 543, 603, 666, 729, 786, 845]
 \end{frame}
 
 \section{Vorstellung}
-\input{Private/Vorstellung.tex}
+% Private/ ist nicht im Repo (.gitignore); auf dem CI-Server wird die Folie übersprungen
+\IfFileExists{Private/Vorstellung.tex}{\input{Private/Vorstellung.tex}}{}
 
 
 \section{Grundwerte \& Regeln}
