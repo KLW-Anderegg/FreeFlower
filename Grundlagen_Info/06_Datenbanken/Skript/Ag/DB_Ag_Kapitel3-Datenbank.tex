@@ -1,7 +1,7 @@
 \section{Daten verwalten in einer Datenbank}
 Wie wir im vergangenen Kapitel gesehen haben, ist Tabellenkalkulations-Software sehr gut dafür geeignet, Daten zu verwalten und zu untersuchen. Allerdings gibt es auch Einschränkungen. Zum Beispiel:
 \begin{itemize}
-  \item Die Anzahl Datensätze, die von einem Tabellenkalkulations-Programm verwaltet werden können, ist limitiert: In Excel 2024 sind es 1'048'576 Zeilen. Das ist zwar viel, für die Verwaltung einer Social Media Plattform aber deutlich zu wenig.
+  \item Die Anzahl Datensätze, die von einem Tabellenkalkulations-Programm verwaltet werden können, ist limitiert: In Excel sind es 1'048'576 Zeilen. Das ist zwar viel, für die Verwaltung einer Social Media Plattform aber deutlich zu wenig.
   \item Später werden wir für die Social Media Plattform eine neue Tabelle \enquote{photos} einführen. Diese Tabelle wird mit der bereits bekannten Tabelle \enquote{users} verknüpft. Diese Verknüpfung lässt sich in einer Tabellenkalkulation nicht abbilden.
 \end{itemize}
 
@@ -30,7 +30,7 @@ Die Sprache \acrfull{SQL} besteht, wie wir sehen werden, aus verschiedenen Schl�
 % need to add "texorpdfstring" to avoid warnings
 \subsubsection*{Einfache Selektion: \texorpdfstring{\lstinline|SELECT|}{SELECT}}
 
-Mit dem Befehl \enquote{\lstinline|SELECT col1,col2,... FROM tablename|} können wir gewisse Spalten ($=$ Kolonnen) \lstinline|col1,col2,...| aus einer Tabelle mit dem Namen \lstinline|tablename| auswählen. Wir können statt den Spaltennamen auch einfach einen Stern (\texttt{*}) tippen, um alle Kolonnen einer Tabelle zu erhalten, d.h. die gesamte Tabelle.
+Mit dem Befehl \enquote{\lstinline|SELECT col1,col2,... FROM tablename|} können wir gewisse Spalten (\(=\) Kolonnen) \lstinline|col1,col2,...| aus einer Tabelle mit dem Namen \lstinline|tablename| auswählen. Wir können statt den Spaltennamen auch einfach einen Stern (\texttt{*}) tippen, um alle Kolonnen einer Tabelle zu erhalten, d.h. die gesamte Tabelle.
 
 
 \begin{myexample}
@@ -50,15 +50,15 @@ Mit dem Befehl \enquote{\lstinline|SELECT col1,col2,... FROM tablename|} können
   %   \label{fig:tables-instahub}
   % \end{figure}
 
-Geben Sie in die Eingabezeile von InstaHub den folgenden Befehl ein:
+  Geben Sie in die Eingabezeile von InstaHub den folgenden Befehl ein:
 
-\begin{lstlisting}
-SELECT *
+  \begin{lstlisting}
+SELECT email
 FROM users
 \end{lstlisting}
 
-Mit diesem Befehl wählen wir alle Spalten (\lstinline|*|) der Tabelle \lstinline|users| aus.
-Sie sollten nun die gesamte Tabelle \texttt{users} sehen.
+  Mit diesem Befehl wählen wir die Spalte (\lstinline|email|) der Tabelle \lstinline|users| aus.
+  Sie sollten nun die alle E-Mail-Adressen Ihrer \texttt{users} sehen.
 \end{myexample}
 
 \begin{myexercise}
@@ -91,13 +91,25 @@ Sie sollten nun die gesamte Tabelle \texttt{users} sehen.
   \end{myanswer}
 \end{myexercise}
 
+\begin{myexercise}
+  Das Zeichen * ist eine Art Wildcard, kann also für alles stehen. Testen Sie den Befehl
+  \begin{lstlisting}
+SELECT *
+FROM users
+\end{lstlisting}
+  Was passiert?
+  \begin{myanswer}
+    Die vollständige Tabelle wird angezeigt.
+  \end{myanswer}
+\end{myexercise}
+
 \subsubsection*{Selektion mit Filter: \texorpdfstring{\lstinline|WHERE|}{WHERE}}
 Fügen wir zu einer \gls{SQL}-Abfrage den Befehl \enquote{\lstinline|WHERE conditions|} hinzu, können wir das erhaltene Resultat nach gewissen Bedingungen (\texttt{conditions}) filtern.
 
 \begin{myexample}
-Geben Sie folgendes Beispiel in InstaHub ein:
+  Geben Sie folgendes Beispiel in InstaHub ein:
 
-\begin{lstlisting}
+  \begin{lstlisting}
 SELECT name, city, gender
 FROM users
 WHERE gender='male'
@@ -108,25 +120,25 @@ Nebst dem Gleich-Zeichen (im obigen Beispiel) stehen folgende Filter-Operatoren 
 \begin{table}[H]
   \centering
   \begin{tabular}{c|l}
-    \makecell{\textbf{Operator}                                                                 \\\textbf{in \gls{SQL}}} & \makecell{\textbf{Mathematische}\\\textbf{Bedeutung}} \\\midrule
-    \texttt{=}                                    & gleich ($=$)                                \\
-    \texttt{<>}                                   & ungleich ($\neq$)                           \\
-    \texttt{<}                                    & kleiner als ($<$)                           \\
-    \texttt{<=}                                   & kleiner oder gleich ($\leq$)                \\
-    \texttt{>}                                    & grösser als ($>$)                           \\
-    \texttt{>=}                                   & grösser oder gleich ($\geq$)                \\
-    \lstinline|BETWEEN x AND y|        & ein Wert zwischen (inklusive) \texttt{x} und \texttt{y} \\
-    \lstinline|IN (wert1, wert2, ...)| & einer von mehreren möglichen Werten         \\
-    \lstinline|IS NULL|                & Wert existiert nicht                        \\
+    \makecell{\textbf{Operator}                                                                 \\\textbf{in \gls{SQL}}} & \makecell{\textbf{Mathematische}\\\textbf{Bedeutung}}   \\\midrule
+    \texttt{=}                                                                                                           & gleich (\(=\))                                          \\
+    \texttt{<>}                                                                                                          & ungleich (\(\neq\))                                     \\
+    \texttt{<}                                                                                                           & kleiner als (\(<\))                                     \\
+    \texttt{<=}                                                                                                          & kleiner oder gleich (\(\leq\))                          \\
+    \texttt{>}                                                                                                           & grösser als (\(>\))                                     \\
+    \texttt{>=}                                                                                                          & grösser oder gleich (\(\geq\))                          \\
+    \lstinline|BETWEEN x AND y|                                                                                          & ein Wert zwischen (inklusive) \texttt{x} und \texttt{y} \\
+    \lstinline|IN (wert1, wert2, ...)|                                                                                   & einer von mehreren möglichen Werten                     \\
+    \lstinline|IS NULL|                                                                                                  & Wert existiert nicht                                    \\
   \end{tabular}
 \end{table}
 Um mehrere Bedingungen miteinander zu verknüpfen, können wir die Befehle \lstinline|AND|, \lstinline|NOT| sowie \lstinline|OR| verwenden.
 %TODO: braucht es eine Erklärung zu Klammern für die richtige Verknüpfung von mehreren Bedingungen?
 
 \begin{myexample}\label{myexample:between}
-Folgender Code gibt alle Mitglieder aus, die zwischen 172 cm und 174 cm gross sind. Dabei gehören 172 cm und 174 cm selbst ebenfalls dazu (inklusive).
+  Folgender Code gibt alle Mitglieder aus, die zwischen 172 cm und 174 cm gross sind. Dabei gehören 172 cm und 174 cm selbst ebenfalls dazu (inklusive).
 
-\begin{lstlisting}
+  \begin{lstlisting}
 SELECT name, centimeters, gender
 FROM users
 WHERE centimeters BETWEEN 172 AND 174
@@ -134,9 +146,9 @@ WHERE centimeters BETWEEN 172 AND 174
 \end{myexample}
 
 \begin{myexample}\label{myexample:in}
-Folgender Code gibt den Namen und die Stadt aller männlichen Mitglieder aus, die entweder in Leipzig, Berlin oder Hamburg wohnen.
+  Folgender Code gibt den Namen und die Stadt aller männlichen Mitglieder aus, die entweder in Leipzig, Berlin oder Hamburg wohnen.
 
-\begin{lstlisting}
+  \begin{lstlisting}
 SELECT name, city
 FROM users
 WHERE gender = 'male' AND city IN ('Leipzig', 'Berlin', 'Hamburg')
@@ -145,7 +157,7 @@ WHERE gender = 'male' AND city IN ('Leipzig', 'Berlin', 'Hamburg')
 
 
 \begin{mycaution}
-Wie Sie anhand der \cref{myexample:in,myexample:between} sehen, spielt es in SQL eine Rolle, ob wir nach Zahlen oder nach
+  Wie Sie anhand der \cref{myexample:in,myexample:between} sehen, spielt es in SQL eine Rolle, ob wir nach Zahlen oder nach
   Text filtern: Wenn nach einem Text gefiltert wird, muss dieser in Anführungszeichen stehen (wie z.B.
   \lstinline|'Berlin'| in \cref{myexample:in}). Bei Zahlen dürfen Sie keine Anführungszeichen schreiben (siehe z.B. die Zahl
   \lstinline|172| in \cref{myexample:between}).
@@ -158,7 +170,7 @@ Informationen zum Kontostand vorhanden sind.
 
 \begin{myexample}
   Folgender Code gibt die Namen aller Mitglieder an, die ihre Grösse nicht angegeben haben.
-\begin{lstlisting}
+  \begin{lstlisting}
 SELECT name, centimeters
 FROM users
 WHERE centimeters IS NULL
@@ -194,9 +206,9 @@ WHERE centimeters IS NULL
 Mit dem Befehl \lstinline|ORDER BY col ASC| oder \lstinline|ORDER BY col DESC| kann das Resultat einer \gls{SQL}-Abfrage nach einer bestimmten Kolonne \lstinline|col| sortiert werden. Mit \lstinline|ASC| wird das Resultat aufsteigend und mit \lstinline|DESC| absteigend sortiert.
 
 \begin{myexample}
-Beobachten Sie das Resultat folgender Abfrage:
+  Beobachten Sie das Resultat folgender Abfrage:
 
-\begin{lstlisting}
+  \begin{lstlisting}
 SELECT name, centimeters
 FROM users
 ORDER BY centimeters DESC
@@ -204,7 +216,7 @@ ORDER BY centimeters DESC
 \end{myexample}
 
 \begin{myexercise}
-  Geben Sie alle Benutzernamen in sortierter Reihenfolge aus (a $\rightarrow$ z).
+  Geben Sie alle Benutzernamen in sortierter Reihenfolge aus (a \(\rightarrow\) z).
   \begin{myanswer}
     \begin{lstlisting}
 SELECT username
@@ -248,40 +260,40 @@ Zur besseren Übersicht führen wir sogenannte Tabellenkarten ein. In diesen wer
 \begin{table}[h!]
   \centering
   \begin{tabular}{m{6cm} m{4cm}}
-      % Users table
-      \begin{tabular}{|l|}
+    % Users table
+    \begin{tabular}{|l|}
       \hline\textbf{users}
       \\ \hline
-      id \\
-      username \\
-      email \\
-      password \\
-      name \\
-      bio \\
-      gender \\
-      birthday \\
-      city \\
-      country \\
-      centimeters \\
-      avatar \\
-      role \\
-      is\_active \\
+      id              \\
+      username        \\
+      email           \\
+      password        \\
+      name            \\
+      bio             \\
+      gender          \\
+      birthday        \\
+      city            \\
+      country         \\
+      centimeters     \\
+      avatar          \\
+      role            \\
+      is\_active      \\
       remember\_token \\
-      created\_at \\
-      updated\_at \\ \hline
-      \end{tabular}
-      &
-      % Photos table
-      \begin{tabular}{|l|}
+      created\_at     \\
+      updated\_at     \\ \hline
+    \end{tabular}
+     &
+    % Photos table
+    \begin{tabular}{|l|}
       \hline
       \textbf{photos} \\ \hline
-      id \\
-      user\_id \\
-      description \\
-      url \\
-      created\_at \\
-      updated\_at \\ \hline
-      \end{tabular}
+      id              \\
+      user\_id        \\
+      description     \\
+      url             \\
+      created\_at     \\
+      updated\_at     \\ \hline
+    \end{tabular}
   \end{tabular}
 \end{table}
 
@@ -357,16 +369,16 @@ Wie in \cref{subsec:tables} diskutiert wurde, besitzen Tabellen häufig sogenann
 Die Tabelle \enquote{users} beispielsweise verwendet den Primärschlüssel \underline{id} (blaue Kolonne, Titel unterstrichen, hervorgehoben mit dem Symbol \emoji{key}).
 
 \begin{table}[H]
-\centering
-\begin{tabular}{a|l|l}
-\emoji{key} \underline{id} & name   & ... \\\midrule
-1  & Niclas Schweizer  & ...  \\
-2  & Rafael Probst & ...  \\
-3  & Luis Krüger  & ...\\
-... & ... & ...
-\end{tabular}
-\caption{Beispiel-Tabelle: \enquote{users}}
-\label{table:users-primaryKey}
+  \centering
+  \begin{tabular}{a|l|l}
+    \emoji{key} \underline{id} & name             & ... \\\midrule
+    1                          & Niclas Schweizer & ... \\
+    2                          & Rafael Probst    & ... \\
+    3                          & Luis Krüger      & ... \\
+    ...                        & ...              & ...
+  \end{tabular}
+  \caption{Beispiel-Tabelle: \enquote{users}}
+  \label{table:users-primaryKey}
 \end{table}
 
 Datenbanken sind so programmiert, dass jeder Datensatz in der Primärschlüssel-Spalte(n) einen Eintrag haben muss und sich diese Einträge paarweise unterscheiden. Der Primärschlüssel dient in erster Linie dazu, einen Datensatz (in diesem Fall eine Person) eindeutig zu identifizieren. Weshalb ist das nötig?
@@ -374,8 +386,8 @@ Datenbanken sind so programmiert, dass jeder Datensatz in der Primärschlüssel-
 Zwei Hauptgründe seien angegeben:
 
 \begin{itemize}
-\item \textbf{Eindeutigkeit}: Es könnte sein, dass zwei Personen gleich heissen. In diesem Fall ist es hilfreich, eine eindeutige Identifikationsnummer (oder einen eindeutigen Text) zu haben, um Information zu genau \textit{einer} der beiden Personen abfragen zu können.
-\item \textbf{Dauerhaftigkeit}: Es könnte sein, dass eine Person den Namen wechselt. In diesem Fall möchte man eine eindeutige Identifikationsnummer haben, damit die Informationen zu den Personen wie etwa Fotos oder Kommentare weiterhin eindeutig zur selben Person gehören (und abgefragt werden können).
+  \item \textbf{Eindeutigkeit}: Es könnte sein, dass zwei Personen gleich heissen. In diesem Fall ist es hilfreich, eine eindeutige Identifikationsnummer (oder einen eindeutigen Text) zu haben, um Information zu genau \textit{einer} der beiden Personen abfragen zu können.
+  \item \textbf{Dauerhaftigkeit}: Es könnte sein, dass eine Person den Namen wechselt. In diesem Fall möchte man eine eindeutige Identifikationsnummer haben, damit die Informationen zu den Personen wie etwa Fotos oder Kommentare weiterhin eindeutig zur selben Person gehören (und abgefragt werden können).
 \end{itemize}
 
 Aus eben diesen Gründen hat jede Person in der Schweiz übrigens eine \href{https://www.bsv.admin.ch/bsv/de/home/sozialversicherungen/ahv/grundlagen-gesetze/ahv-nummer.html}{AHV-Nummer}: \begin{quote}
@@ -386,44 +398,44 @@ Aus eben diesen Gründen hat jede Person in der Schweiz übrigens eine \href{htt
 Nebst Primärschlüsseln können Tabellen auch sogenannte Fremdschlüssel (engl. \textit{foreign keys}) besitzen, die sich auf Primärschlüssel von anderen Tabellen beziehen. Dies erlaubt, Informationen aus mehreren Tabellen zu kombinieren. Bei den beiden Tabellen \enquote{users} und \enquote{photos} sieht das so aus: (\cref{table:users-2}, \cref{table:photos-2}).
 
 \begin{minipage}{.38\textwidth}
-\centering
+  \centering
 
-\begin{table}[H]
-\centering
-\begin{tabular}{a|l}
-  \tikzmarknode{pkey}{\emoji{key}} \underline{id} & name    \\\midrule
-\tikzmarknode{1t}{1}  & Niclas Schweizer    \\
-\tikzmarknode{2t}{2}  & Rafael Probst   \\
-\tikzmarknode{3t}{3}  & Luis Krüger  \\
-... & ...
-\end{tabular}
-\caption{Tabelle \enquote{\textbf{users}}}
-\label{table:users-2}
-\end{table}
+  \begin{table}[H]
+    \centering
+    \begin{tabular}{a|l}
+      \tikzmarknode{pkey}{\emoji{key}} \underline{id} & name             \\\midrule
+      \tikzmarknode{1t}{1}                            & Niclas Schweizer \\
+      \tikzmarknode{2t}{2}                            & Rafael Probst    \\
+      \tikzmarknode{3t}{3}                            & Luis Krüger      \\
+      ...                                             & ...
+    \end{tabular}
+    \caption{Tabelle \enquote{\textbf{users}}}
+    \label{table:users-2}
+  \end{table}
 \end{minipage}
 \begin{minipage}{.58\textwidth}
-\centering
-\begin{table}[H]
-\centering
-\begin{tabular}{a|l|l}
-  \emoji{key} \underline{id} &\tikzmarknode{fkey}{\faKey \dashuline{user\_id}} & url \\\midrule
-  \dots & \dots & \dots \\
-41 & \tikzmarknode{1o}{1}   & island-eb32b30d2c\_960.jpg   \\
-42& \tikzmarknode{1o1}{1}   & amusement-eb31b40921\_960.jpg    \\
-43& \tikzmarknode{2o}{2}    & teacup-eb36b30a2f\_960.jpg  \\
-\dots & \dots& \dots
-\end{tabular}
-\begin{tikzpicture}[overlay,remember picture]
-% title
- \draw[red,-stealth] (fkey) to[bend right] (pkey);
-% values
-  \draw[red,-stealth] (1o) -- (1t);
-  \draw[red,-stealth] (1o1) -- (1t);
-  \draw[red,-stealth] (2o) -- (2t);
-\end{tikzpicture}
-\caption{Tabelle \enquote{\textbf{photos}}}
-\label{table:photos-2}
-\end{table}
+  \centering
+  \begin{table}[H]
+    \centering
+    \begin{tabular}{a|l|l}
+      \emoji{key} \underline{id} & \tikzmarknode{fkey}{\faKey \dashuline{user\_id}} & url                     \\\midrule
+      \dots                      & \dots                                            & \dots                   \\
+      41                         & \tikzmarknode{1o}{1}                             & storage/photos/3/3.webp \\
+      42                         & \tikzmarknode{1o1}{1}                            & storage/photos/3/4.webp \\
+      43                         & \tikzmarknode{2o}{2}                             & storage/photos/3/5.webp \\
+      \dots                      & \dots                                            & \dots
+    \end{tabular}
+    \begin{tikzpicture}[overlay,remember picture]
+      % title
+      \draw[red,-stealth] (fkey) to[bend right] (pkey);
+      % values
+      \draw[red,-stealth] (1o) -- (1t);
+      \draw[red,-stealth] (1o1) -- (1t);
+      \draw[red,-stealth] (2o) -- (2t);
+    \end{tikzpicture}
+    \caption{Tabelle \enquote{\textbf{photos}}}
+    \label{table:photos-2}
+  \end{table}
 \end{minipage}
 
 Die Tabelle \enquote{photos} hat nicht nur einen Primärschlüssel \texttt{id}, sondern auch einen Fremdschlüssel \texttt{user\_id} (unterbrochen unterstrichen und hervorgehoben mit dem Symbol \faKey), der auf den Primärschlüssel der Tabelle \enquote{users} verweist.
@@ -456,13 +468,13 @@ Wobei die Tabelle \enquote{tags} die folgenden Attribute hat (Primärschlüssel 
 \begin{center}
   \begin{tabular}{|l|}
     \hline
-    \textbf{tags} \\ \hline
-    \uline{id} \\
+    \textbf{tags}         \\ \hline
+    \uline{id}            \\
     \dashuline{photo\_id} \\
-    name \\
-    created\_at \\
-    updated\_at \\ \hline
-    \end{tabular}
+    name                  \\
+    created\_at           \\
+    updated\_at           \\ \hline
+  \end{tabular}
 \end{center}
 
 In den folgenden Aufgaben wollen wir unsere Social-Media-Plattform um die Tabellen \enquote{photos} und \enquote{tags} erweitern. Dazu verwenden wir den SQL-Befehl \lstinline|CREATE TABLE|. Dieser ist wie folgt aufgebaut:
@@ -491,10 +503,10 @@ In den folgenden Aufgaben wollen wir unsere Social-Media-Plattform um die Tabell
   \begin{enumerate}
     \item Versuchen Sie den Befehl oben nachzuvollziehen: Welche Spalten wird die neue Tabelle umfassen? Welches ist der Primärschlüssel der neuen Tabelle? Welches der Fremdschlüssel? Mit welcher Spalte welcher Tabelle ist der Fremdschlüssel verbunden?
     \item    Loggen Sie sich als admin bei Ihrem InstaHub ein und navigieren Sie zur Datenbank-Administration.
-    \begin{figure}[H]
-      \centering
-      \includegraphics[width=.9\textwidth]{Grundlagen_Info/06_Datenbanken/Figures/instahub-SQL}
-    \end{figure}
+          \begin{figure}[H]
+            \centering
+            \includegraphics[width=.9\textwidth]{Grundlagen_Info/06_Datenbanken/Figures/instahub-SQL}
+          \end{figure}
     \item Kopieren Sie den Befehl oben in die Eingabezeile und führen Sie ihn aus. Unter \enquote{Folgende einzelne Tabellen können abgefragt werden} sollte nun die Tabelle \enquote{photos} aufgeführt sein. (Eventuell müssen Sie die Seite zuerst neu laden)
     \item Testen Sie, ob Sie nun neu ein Foto hochladen können: Klicken Sie auf Ihr Nutzersymbol (rechts oben im Fenster) und wählen Sie \enquote{Hochladen} (Eventuell müssen Sie die Seite zuerst neu laden, damit die Option verfügbar ist). Laden Sie ein Bild hoch (nichts Persönliches).
     \item Für das Bild mussten Sie zwingend eine Beschreibung angeben. Welcher Teil des Befehls oben hatte diese Auswirkung?
@@ -502,9 +514,12 @@ In den folgenden Aufgaben wollen wir unsere Social-Media-Plattform um die Tabell
     \item Löschen Sie Ihr Bild wieder mit dem Befehl \lstinline|DELETE FROM photos WHERE id = 1|. Kontrollieren Sie, dass die Tabelle leer ist. (Falls noch etwas darin ist, können Sie den gesamten Inhalt der Tabelle löschen mit \lstinline|DELETE FROM photos|).
   \end{enumerate}
 
-  Die Nutzer Ihrer Plattform haben unterdessen auch gemerkt, dass man Fotos hochladen kann, was sie fleissig tun. Simulieren Sie ihre Aktivität, indem Sie den folgenden \href{https://wi-wissen.github.io/instahub-doc-de/sql/photos.sql}{Befehl zum Füllen der Tabelle} \enquote{photos} runterladen, mit einem Text-Editor öffnen, per Copy/Paste in die Eingabezeile übertragen und schliesslich ausführen.
+  Die Nutzer Ihrer Plattform haben unterdessen auch gemerkt, dass man Fotos hochladen kann, was sie fleissig tun.
+  % Simulieren Sie ihre Aktivität, indem Sie den folgenden \href{https://wi-wissen.github.io/instahub-doc-de/sql/photos.sql}{Befehl zum Füllen der Tabelle} \enquote{photos} runterladen, mit einem Text-Editor öffnen, per Copy/Paste in die Eingabezeile übertragen und schliesslich ausführen.
 
-  Wenn Sie möchten, können Sie die Bilder Ihrer Nutzer nun anschauen\dots
+  Geben Sie mir Bescheid, sobald Sie soweit sind, damit die User-Aktivität simuliert werden kann.
+
+  Wenn Sie möchten, können Sie die Bilder Ihrer Nutzer anschliessend anschauen\dots
 \end{myexercise}
 
 
@@ -524,9 +539,10 @@ In den folgenden Aufgaben wollen wir unsere Social-Media-Plattform um die Tabell
   \begin{enumerate}
     \item Versuchen Sie den Befehl oben nachzuvollziehen: Welche Spalten wird die neue Tabelle umfassen? Welches ist der Primärschlüssel der neuen Tabelle? Welches der Fremdschlüssel? Mit welcher Spalte welcher Tabelle ist der Fremdschlüssel verbunden?
     \item  Kopieren Sie den Befehl in die SQL-Eingabezeile Ihres InstaHubs und führen Sie ihn aus.
-    \item Um aus den bestehenden Bildbeschreibungen die Tags zu extrahieren, können Sie folgende
-    Webadresse aufrufen: \url{https://[meinefarbeXX].instahub.org/dba/updateTags}
-    \item Überprüfen Sie, ob die Tabelle \enquote{tags} gefüllt wurde, indem Sie mit einem entsprechenden SQL-Befehl die Inhalte anzeigen lassen.
+    \item Geben Sie mir Bescheid, wenn Sie soweit sind, dann fülle ich die Tabelle Tags.
+          % \item Um aus den bestehenden Bildbeschreibungen die Tags zu extrahieren, können Sie folgende
+          %       Webadresse aufrufen: \url{https://[meinefarbeXX].instahub.org/dba/updateTags}
+          % \item Überprüfen Sie, ob die Tabelle \enquote{tags} gefüllt wurde, indem Sie mit einem entsprechenden SQL-Befehl die Inhalte anzeigen lassen.
   \end{enumerate}
 
 \end{myexercise}
@@ -568,15 +584,15 @@ Eine solche Verknüpfung von zwei Tabellen wird mit einer Zwischentabelle realis
 \begin{table}[H]
   \centering
   \begin{tabular}{l|l}
-  \dashuline{user\_id} &  \dashuline{photo\_id}   \\
-  \midrule
-  11  & 32 \\
-  11  & 42  \\
-  12  & 42   \\
+    \dashuline{user\_id} & \dashuline{photo\_id} \\
+    \midrule
+    11                   & 32                    \\
+    11                   & 42                    \\
+    12                   & 42                    \\
   \end{tabular}
   \caption{Beispiel-Tabelle: \enquote{likes}}
   \label{table:likes}
-  \end{table}
+\end{table}
 
 In diesem Beispiel hat die Person mit der id 11 die Fotos Nr. 32 und Nr. 42 gelikt. Das Bild Nr. 42 hat ausserdem einen Like von User Nr. 12 erhalten.
 
@@ -585,13 +601,13 @@ Eine solche Tabelle würde im Prinzip schon ausreichen, um die n:m Verknüpfung 
 \begin{center}
   \begin{tabular}{|l|}
     \hline
-    \textbf{likes} \\ \hline
-    \uline{id} \\
+    \textbf{likes}        \\ \hline
+    \uline{id}            \\
     \dashuline{photo\_id} \\
-    \dashuline{user\_id} \\
-    created\_at \\
-    updated\_at \\ \hline
-    \end{tabular}
+    \dashuline{user\_id}  \\
+    created\_at           \\
+    updated\_at           \\ \hline
+  \end{tabular}
 \end{center}
 
 
@@ -611,7 +627,7 @@ Eine solche Tabelle würde im Prinzip schon ausreichen, um die n:m Verknüpfung 
   \begin{enumerate}
     \item Versuchen Sie den Befehl oben nachzuvollziehen.
     \item Kopieren Sie den Befehl in die SQL-Eingabezeile Ihres InstaHubs und führen Sie ihn aus.
-    \item Simulieren Sie die Aktivität Ihrer Nutzer, indem Sie den folgenden \href{https://wi-wissen.github.io/instahub-doc-de/sql/likes.sql}{Befehl zum Füllen der Tabelle likes} runterladen, mit einem Text-Editor öffnen, per Copy/Paste in die Eingabezeile übertragen und schliesslich ausführen.
+    \item Geben Sie mir Bescheid, wenn Sie soweit sind, damit ich die Tabelle \enquote{likes} fülle.
   \end{enumerate}
 
 \end{myexercise}
@@ -669,7 +685,7 @@ Das vollständige \gls{ERM} von InstaHub ist:
   \end{lstlisting}
   \begin{enumerate}
     \item Kopieren Sie den Befehl in die SQL-Eingabezeile Ihres InstaHubs und führen Sie ihn aus.
-    \item Simulieren Sie die Aktivität Ihrer Nutzer, indem Sie den folgenden \href{https://wi-wissen.github.io/instahub-doc-de/sql/comments.sql}{Befehl zum Füllen der Tabelle comments} runterladen, mit einem Text-Editor öffnen, per Copy/Paste in die Eingabezeile übertragen und schliesslich ausführen.
+          % \item Simulieren Sie die Aktivität Ihrer Nutzer, indem Sie den folgenden \href{https://wi-wissen.github.io/instahub-doc-de/sql/comments.sql}{Befehl zum Füllen der Tabelle comments} runterladen, mit einem Text-Editor öffnen, per Copy/Paste in die Eingabezeile übertragen und schliesslich ausführen.
   \end{enumerate}
 
 \end{myexercise}
@@ -689,7 +705,8 @@ Das vollständige \gls{ERM} von InstaHub ist:
   \end{lstlisting}
   \begin{enumerate}
     \item Kopieren Sie den Befehl in die SQL-Eingabezeile Ihres InstaHubs und führen Sie ihn aus.
-    \item Simulieren Sie die Aktivität Ihrer Nutzer, indem Sie den folgenden \href{https://wi-wissen.github.io/instahub-doc-de/sql/follows.sql}{Befehl zum Füllen der Tabelle follows} runterladen, mit einem Text-Editor öffnen, per Copy/Paste in die Eingabezeile übertragen und schliesslich ausführen.
+          % \item Simulieren Sie die Aktivität Ihrer Nutzer, indem Sie den folgenden \href{https://wi-wissen.github.io/instahub-doc-de/sql/follows.sql}{Befehl zum Füllen der Tabelle follows} runterladen, mit einem Text-Editor öffnen, per Copy/Paste in die Eingabezeile übertragen und schliesslich ausführen.
+    \item Geben Sie mir Bescheid, wenn Sie soweit sind, damit ich die Tabellen \enquote{follows} und \enquote{comments} fülle.
   \end{enumerate}
   Gratulation: Ihre Social-Media-Plattform ist nun voll funktionsfähig!
 \end{myexercise}
@@ -699,28 +716,28 @@ Das vollständige \gls{ERM} von InstaHub ist:
   Für die Organisation der Skilager führt die Schule eine Liste mit mehreren hundert Einträgen. Der Anfang der Liste sieht wie folgt aus:
 
   \begin{tabular}{l|l|l}
-    Name	& Klasse&	Allergen \\ \hline
-    Alice	&1a	&Nüsse \\
-    Bob	&1a	&Gluten \\
-    Charly	&2b	&Nüsse, Laktose \\
-    Deborah	&1c&	 \\
-    Elisa	&4c	&Laktose \\
-    Fiona	&2b	& \\
-    ...	&...	&...
+    Name    & Klasse & Allergen       \\ \hline
+    Alice   & 1a     & Nüsse          \\
+    Bob     & 1a     & Gluten         \\
+    Charly  & 2b     & Nüsse, Laktose \\
+    Deborah & 1c     &                \\
+    Elisa   & 4c     & Laktose        \\
+    Fiona   & 2b     &                \\
+    ...     & ...    & ...
   \end{tabular}
 
 
-Diese Liste soll in eine Datenbank umgewandelt werden, um Redundanzen zu vermeiden.
+  Diese Liste soll in eine Datenbank umgewandelt werden, um Redundanzen zu vermeiden.
 
-Erklären Sie, wie diese Datenbank aufgebaut sein wird:
+  Erklären Sie, wie diese Datenbank aufgebaut sein wird:
 
-\begin{itemize}
-  \item Welche Tabellen und Zwischentabellen umfasst die Datenbank?
-  \item Welche Attribute müssen in den einzelnen Tabellen vorkommen?
-  \item Welches sind die Primär- und gegebenenfalls die Fremdschlüssel in den einzelnen Tabellen?
-  \item Zeichnen Sie das dazugehörige ERM-Diagramm.
-  \item Geben Sie die einzelnen Tabellen konkret an und füllen Sie sie mit den Daten aus der obigen Liste.
-\end{itemize}
+  \begin{itemize}
+    \item Welche Tabellen und Zwischentabellen umfasst die Datenbank?
+    \item Welche Attribute müssen in den einzelnen Tabellen vorkommen?
+    \item Welches sind die Primär- und gegebenenfalls die Fremdschlüssel in den einzelnen Tabellen?
+    \item Zeichnen Sie das dazugehörige ERM-Diagramm.
+    \item Geben Sie die einzelnen Tabellen konkret an und füllen Sie sie mit den Daten aus der obigen Liste.
+  \end{itemize}
 \end{myexercise}
 
 
@@ -769,13 +786,13 @@ Hier verbinden wir zwei Tabellen, indem wir zwei Kolonnen \texttt{kolonne\_id1} 
   \end{lstlisting}
 
   Wie Sie sehen, kann es hilfreich sein, im \lstinline|SELECT|-Ausdruck explizit die Tabelle zu nennen, von welcher eine bestimmte Kolonne stammt.
-  \end{myexample}
+\end{myexample}
 
-  Einige Informationen sind sogar über drei Tabellen verteilt. So zum Beispiel die Beschreibung aller Bilder, die von Mika Kaufmann gelikt wurden. Dazu muss man die Tabellen \enquote{users, photos} und die Hilfstabelle \enquote{likes} schrittweise verknüpfen:
+Einige Informationen sind sogar über drei Tabellen verteilt. So zum Beispiel die Beschreibung aller Bilder, die von Mika Kaufmann gelikt wurden. Dazu muss man die Tabellen \enquote{users, photos} und die Hilfstabelle \enquote{likes} schrittweise verknüpfen:
 
-  \begin{myexample}
-    Folgender Code gibt die Beschreibung aller Bilder aus, die von Mika Kaufmann gelikt werden:
-    \begin{lstlisting}
+\begin{myexample}
+  Folgender Code gibt die Beschreibung aller Bilder aus, die von Mika Kaufmann gelikt werden:
+  \begin{lstlisting}
       SELECT photos.description
       FROM photos INNER JOIN (
         users INNER JOIN likes
@@ -785,23 +802,23 @@ Hier verbinden wir zwei Tabellen, indem wir zwei Kolonnen \texttt{kolonne\_id1} 
       WHERE name = 'Mika Kaufmann'
     \end{lstlisting}
 
-    In den Klammern werden zuerst die beiden Tabellen \enquote{users} und \enquote{likes} über den Fremdschlüssel \enquote{likes.user\_id} verschmolzen. Die resultierende Tabelle wird schliesslich mit der Tabelle \enquote{photos} über den Fremdschlüssel \enquote{likes.photo\_id} verbunden.
-    \end{myexample}
+  In den Klammern werden zuerst die beiden Tabellen \enquote{users} und \enquote{likes} über den Fremdschlüssel \enquote{likes.user\_id} verschmolzen. Die resultierende Tabelle wird schliesslich mit der Tabelle \enquote{photos} über den Fremdschlüssel \enquote{likes.photo\_id} verbunden.
+\end{myexample}
 
-  % \begin{mysummary}
-  %   Redundanzen in den Informationen verschwenden Speicherplatz und erschweren die Verwaltung.
-  %   \begin{itemize}
-  %     \item Zur Vermeidung von Redundanzen werden Informationen in einer Datenbank in separaten Tabellen verwaltet.
-  %     \item Jede Tabelle hat einen Primärschlüssel, mit dem man die Datensätze eindeutig identifizieren kann.
-  %     \item Je zwei Tabellen in einer Datenbank können miteinander verknüpft werden.
-  %     \item Wird ein Datensatz der einen Tabelle mit mehreren Datensätzen einer anderen Tabelle in Verbindungen gebracht spricht man von einer \textbf{1:n-Verknüpfung}
-  %     \item Eine 1:n-Verknüpfung wird in der Datenbank so realisiert, dass die Tabelle auf der n-Seite einen sogenannten Fremdschlüssel besitzt, der sich auf den Primärschlüssel der Tabelle auf der 1-Seite bezieht.
-  %   \end{itemize}
-  %   \end{mysummary}
+% \begin{mysummary}
+%   Redundanzen in den Informationen verschwenden Speicherplatz und erschweren die Verwaltung.
+%   \begin{itemize}
+%     \item Zur Vermeidung von Redundanzen werden Informationen in einer Datenbank in separaten Tabellen verwaltet.
+%     \item Jede Tabelle hat einen Primärschlüssel, mit dem man die Datensätze eindeutig identifizieren kann.
+%     \item Je zwei Tabellen in einer Datenbank können miteinander verknüpft werden.
+%     \item Wird ein Datensatz der einen Tabelle mit mehreren Datensätzen einer anderen Tabelle in Verbindungen gebracht spricht man von einer \textbf{1:n-Verknüpfung}
+%     \item Eine 1:n-Verknüpfung wird in der Datenbank so realisiert, dass die Tabelle auf der n-Seite einen sogenannten Fremdschlüssel besitzt, der sich auf den Primärschlüssel der Tabelle auf der 1-Seite bezieht.
+%   \end{itemize}
+%   \end{mysummary}
 
-  \begin{myexercise}
-    Bearbeiten Sie auf Moodle die \enquote{Übung 3: SQL-Abfragen über mehrere Tabellen} und geben Sie am Schluss ab.
-  \end{myexercise}
+\begin{myexercise}
+  Bearbeiten Sie auf Moodle die \enquote{Übung 3: SQL-Abfragen über mehrere Tabellen} und geben Sie am Schluss ab.
+\end{myexercise}
 
 
 

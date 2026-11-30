@@ -5,7 +5,7 @@
 Daten können auf vielfältige Art und Weise festgehalten werden. Informationen über die verschiedenen Länder der Welt kann man zum Beispiel in Form eines Fliesstextes festhalten. Etwa so:
 
 \begin{center}
-    \enquote{Angola ist ein Land in Afrika, mit ungefähr 10.1 Millionen Einwohnern auf einer Fläche von 1246.7 Tausend Quadratkilometern. Albanien ist ein viel kleineres Land: Seine 3.49 Millionen Einwohner verteilen sich auf 28.7 Tausend Quadratkilometer. Auch das Bruttoinlandprodukt des europäischen Landes ist mit 5.6 Milliarden USD kleiner als jenes von Angola (11.6 Milliarden) \dots }
+  \enquote{Angola ist ein Land in Afrika, mit ungefähr 10.1 Millionen Einwohnern auf einer Fläche von 1246.7 Tausend Quadratkilometern. Albanien ist ein viel kleineres Land: Seine 3.49 Millionen Einwohner verteilen sich auf 28.7 Tausend Quadratkilometer. Auch das Bruttoinlandprodukt des europäischen Landes ist mit 5.6 Milliarden USD kleiner als jenes von Angola (11.6 Milliarden) \dots }
 \end{center}
 
 Will man sich einen schnellen Überblick verschaffen oder Länder miteinander vergleichen, ist diese Art der Verwaltung von Informationen wenig effizient. Häufig ist es besser, wenn man die Daten \textbf{strukturiert}.
@@ -18,18 +18,18 @@ Der allergrösste Teil der Daten ist in Tabellen geordnet. Ein Beispiel einer Ta
     \toprule
     \textbf{Name}    & \textbf{Region} & \textbf{Fläche [Tsd.\ km\textsuperscript{2}]} & \textbf{Einwohner [Mio]} & \textbf{BIP [Mrd USD]} \\
     \midrule
-    Afghanistan      & Asien           & 652             & 25.8             & 21.0        \\
-    Albanien         & Europa          & 28.7            & 3.49              & 5.6         \\
-    Algerien         & Afrika          & 2381.7         & 31.2              & 147.6       \\
-    Amerikanische... & Ozeanien        & 0.199           & 0.065 & 0.15        \\
-    Andorra          & Europa          & 0.468           & 0.067 & 1.2         \\
-    Angola           & Afrika          & 1246.7         & 10.1              & 11.6        \\
+    Afghanistan      & Asien           & 652                                           & 25.8                     & 21.0                   \\
+    Albanien         & Europa          & 28.7                                          & 3.49                     & 5.6                    \\
+    Algerien         & Afrika          & 2381.7                                        & 31.2                     & 147.6                  \\
+    Amerikanische... & Ozeanien        & 0.199                                         & 0.065                    & 0.15                   \\
+    Andorra          & Europa          & 0.468                                         & 0.067                    & 1.2                    \\
+    Angola           & Afrika          & 1246.7                                        & 10.1                     & 11.6                   \\
     % Anguilla         & Mittelamerika   & 0.091           & 11.8K              & 0.088B       \\
     % Antarktik        & Antarktis       & 14M             & 0                  & 0            \\
     % Antigua und...   & Mittelamerika   & 0.442           & 66.4K              & 0.524B       \\
     % Argentinien      & Südamerika      & 2,766.9         & 36.9M              & 367B         \\
     \midrule
-    ...              & ...             & ...             & ...                & ...          \\
+    ...              & ...             & ...                                           & ...                      & ...                    \\
     \bottomrule
   \end{tabular}
   \caption{Länder-Tabelle}
@@ -55,7 +55,7 @@ Eine Tabelle besteht aus Zeilen und Spalten, wie in \cref{table:table-cia} gezei
               \ifnum\row=1
                 \scriptsize\textbf{\ctitle}\normalsize
               \else
-                $\cdots$
+                \(\cdots\)
               \fi
             };
           }
@@ -93,24 +93,15 @@ Dies bedeutet in \cref{table:table-cia} beispielsweise, dass kein Ländername zw
 Die Informationen über die Nutzer Ihrer neuen Social Media Plattform sind auch in einer Tabelle gespeichert.
 
 \begin{myexercise}[Tabelle users untersuchen]
-    \label{myexercise:usersinExcel}
-    % \begin{table}[H]
-    %     \centering
-    %     \begin{tabular}{r|l}
-    %       \emoji{chequered-flag} & Die Tabelle users untersuchen \\\hline
-    %       %\emoji{family-man-woman-girl-boy} & 3er- bis 4er-Gruppen \\\hline
-    %       \emoji{student}        & Einzelarbeit                         \\\hline
-    %       \emoji{stopwatch}      & ca. 5 min.
-    %     \end{tabular}
-    %   \end{table}
-      Laden Sie die Tabelle users.xlsx von Moodle herunter und öffnen Sie sie mit Excel.
-    \begin{enumerate}
-        \item Wie viele Datensätze umfasst die Tabelle? Wie viele Attribute werden abgebildet?
-        \item Wie viele der Nutzer sind männlich?
-        \item Ist \enquote{Eleonora Walter} bereits registriert?
-        \item Wie viele NutzerInnen sind grösser als 180 cm?
-        \item Die Anzahl männlicher Nutzer lässt sich viel leichter bestimmen als das Vorhandensein von \enquote{Eleonora Walter} oder die Anzahl NutzerInnen mit einer Körpergrösse über 180 cm. Was ist der Grund bzw. wie müsste man die Tabelle verändern, damit auch die beiden aufwendigen Fragen einfacher zu beantworten sind?
-    \end{enumerate}
+  \label{myexercise:usersinExcel}
+  Laden Sie die Tabelle users.xlsx von Moodle herunter und öffnen Sie sie mit Excel.
+  \begin{enumerate}
+    \item Wie viele Datensätze umfasst die Tabelle? Wie viele Attribute werden abgebildet?
+    \item Wie viele der Nutzer sind männlich?
+    \item Ist \enquote{Clara Dittrich} bereits registriert?
+          % \item Wie viele NutzerInnen sind grösser als 180 cm?
+    \item Die Anzahl männlicher Nutzer lässt sich viel leichter bestimmen als das Vorhandensein von \enquote{Clara Dittrich} oder die Anzahl NutzerInnen mit einer Körpergrösse über 180 cm. Was ist der Grund bzw. wie müsste man die Tabelle verändern, damit auch die beiden aufwendigen Fragen einfacher zu beantworten sind?
+  \end{enumerate}
 \end{myexercise}
 
 
@@ -149,26 +140,26 @@ Tabellenkalkulations-Software wie Excel bietet einige Funktionen, die Ihnen dabe
   %       \emoji{stopwatch}      & ca. 10 min.
   %     \end{tabular}
   %   \end{table}
-    Öffnen Sie wieder die Tabelle users.xlsx mit Excel. Falls Sie sie in der Aufgabe davor verändert haben, laden Sie sie wieder von Moodle herunter.
+  Öffnen Sie wieder die Tabelle users.xlsx mit Excel. Falls Sie sie in der Aufgabe davor verändert haben, laden Sie sie wieder von Moodle herunter.
 
-    Wählen Sie nun den Bereich der Tabelle aus, indem sich die Daten befinden. Mit der Tastenkombination ctrl-A oder cmd-A passiert das in der Regel automatisch. Kontrollieren Sie aber, ob nicht auch Zellen markiert wurden, die nicht zum Datenbereich gehören (in diesem Fall müssen Sie den Datenbereich von Hand markieren).
+  Wählen Sie nun den Bereich der Tabelle aus, indem sich die Daten befinden. Mit der Tastenkombination ctrl-A oder cmd-A passiert das in der Regel automatisch. Kontrollieren Sie aber, ob nicht auch Zellen markiert wurden, die nicht zum Datenbereich gehören (in diesem Fall müssen Sie den Datenbereich von Hand markieren).
 
-    Suchen Sie im Reiter \enquote{Start} nach dem Befehl \enquote{Als Tabelle formatieren}. Wählen Sie eine Farbkombination nach Wahl und geben Sie an, dass die Tabelle über Überschriften verfügt.
+  Suchen Sie im Reiter \enquote{Start} nach dem Befehl \enquote{Als Tabelle formatieren}. Wählen Sie eine Farbkombination nach Wahl und geben Sie an, dass die Tabelle über Überschriften verfügt.
 
-    Die Tabelle sollte nun ungefähr so aussehen:
-    \begin{figure}[H]
-      \centering
-      % \includegraphics[width=0.8\textwidth]{Grundlagen_Info/06_Datenbanken/Figures/usersAlsTabelleFormatiert.png}
-    \end{figure}
+  Die Tabelle sollte nun ungefähr so aussehen:
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Grundlagen_Info/06_Datenbanken/Figures/usersAlsTabelleFormatiert.png}
+  \end{figure}
 
-    Neben den Spaltennamen sehen Sie kleine Dreiecke. Mit einem Klick auf diese Dreiecke lassen sich die Daten neu sortieren. Beantworten Sie die folgenden Fragen, indem Sie die Daten passend \textbf{sortieren}.
+  Neben den Spaltennamen sehen Sie kleine Dreiecke. Mit einem Klick auf diese Dreiecke lassen sich die Daten neu sortieren. Beantworten Sie die folgenden Fragen, indem Sie die Daten passend \textbf{sortieren}.
 
   \begin{enumerate}
-      \item Welches ist der älteste, welches der jüngste Nutzer?
-      \item Wie viele NutzerInnen sind grösser als 175 cm?
-      \item Ist \enquote{Lina Drescher} bereits registriert?
-      \newcounter{enumTemp}
-      \setcounter{enumTemp}{\theenumi}
+    \item Welches ist der älteste, welches der jüngste Nutzer?
+    \item Wie viele NutzerInnen sind grösser als 175 cm?
+    \item Ist \enquote{Lina Drescher} bereits registriert?
+          \newcounter{enumTemp}
+          \setcounter{enumTemp}{\theenumi}
   \end{enumerate}
 
   In einigen Fällen ist es von Vorteil, wenn man nur eine Auswahl der Datensätze anzeigen lässt, die gewisse Bedingungen erfüllt. Diesen Vorgang nennt man \enquote{Filtern}. Auch die Filterfunktionen findet man, indem man auf die kleinen Dreiecke in der Spaltenüberschrift klickt. Beantworten Sie die folgenden Fragen, indem Sie die Daten passend \textbf{filtern}.
@@ -187,11 +178,11 @@ Tabellenkalkulations-Software wie Excel bietet einige Funktionen, die Ihnen dabe
 
 \begin{mysummary}
 
-\begin{itemize}
-  \item Es ist häufig nützlich, Informationen in Form von \textbf{Tabellen} zu verwalten.
-  \item Die Zeilen solcher Tabellen nennt man \textbf{Datensätze}, die Spalten \textbf{Attribute}.
-  \item Auf der Suche nach bestimmten Informationen lassen sich die Informationen in einer Tabellenkalkulation \textbf{sortieren} und \textbf{filtern}.
-\end{itemize}
+  \begin{itemize}
+    \item Es ist häufig nützlich, Informationen in Form von \textbf{Tabellen} zu verwalten.
+    \item Die Zeilen solcher Tabellen nennt man \textbf{Datensätze}, die Spalten \textbf{Attribute}.
+    \item Auf der Suche nach bestimmten Informationen lassen sich die Informationen in einer Tabellenkalkulation \textbf{sortieren} und \textbf{filtern}.
+  \end{itemize}
 \end{mysummary}
 
 
